@@ -2022,7 +2022,7 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
                 
                 
                     <!-- Imagen 1 (Activa por defecto) -->
-                    <img class="pb-thumb active" 
+                    <img class="pb-thumb" 
                          src="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/tarjetas-genericas/Black_Card_Packaging.png" 
                          onclick="changePbImage(this, 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/tarjetas-genericas/Black_Card_Packaging.png')" 
                          alt="Black Card">                        
@@ -2033,7 +2033,7 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
                     <img class="pb-thumb" 
                          src="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/tarjetas-genericas/White_Card_Packaging.png" 
                          onclick="changePbImage(this, 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/tarjetas-genericas/White_Card_Packaging.png')"                          
-                         alt="Vista 2">
+                         alt="White Card">
                          
                          
                          
@@ -2042,7 +2042,7 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
                     <img class="pb-thumb" 
                          src="https://ik.imagekit.io/bebell/NFC%20Technology/Productos%20NFC/Product-Images/Silver%20Card%20Packaging.webp" 
                          onclick="changePbImage(this, 'https://ik.imagekit.io/bebell/NFC%20Technology/Productos%20NFC/Product-Images/Silver%20Card%20Packaging.webp')"                          
-                         alt="Vista 3">
+                         alt="Silver Card">
                          
                          
                          
@@ -2051,7 +2051,7 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
                     <img class="pb-thumb" 
                          src="https://ik.imagekit.io/bebell/NFC%20Technology/Productos%20NFC/Product-Images/Gold_Card_Packaging.png" 
                          onclick="changePbImage(this, 'https://ik.imagekit.io/bebell/NFC%20Technology/Productos%20NFC/Product-Images/Gold_Card_Packaging.png')"                          
-                         alt="Vista 4">
+                         alt="Gold Card">
                          
                           
                          
@@ -2088,8 +2088,8 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 
                 <p class="pb-desc reveal">
        Una nueva forma de presentarte en el mundo profesional y empresarial. Esta tarjeta de contacto digital está lista para usar desde el primer momento. Fabricada en PVC con un diseño minimalista, moderno y elegante, es universal y unisex, perfecta para cualquier industria. Cada tarjeta se programa con tu imagen de marca, información de contacto y redes sociales, para que compartas tu perfil profesional con un solo toque.<br>
-Compatibilidad con Nuevos modelos de Móviles Android*<br>
-Compatibilidad con iPhone XS, XR, & Todos los nuevos modelos (2018+)*
+• Compatibilidad con Nuevos modelos de Móviles Android*<br>
+• Compatibilidad con iPhone XS, XR, & Todos los nuevos modelos (2018+)*
                 </p>
                 
                 
@@ -2141,7 +2141,7 @@ Compatibilidad con iPhone XS, XR, & Todos los nuevos modelos (2018+)*
                          <button type="button" class="pb-color-swatch active"
                                 data-color="negro"
                                 style="--swatch-color: #000000;"
-                                aria-label="Negro" aria-checked="false" role="radio"
+                                aria-label="Negro" aria-checked="true" role="radio"
                                 onclick="selectPbColor('negro')"></button>
                                 
                                 
@@ -2149,7 +2149,7 @@ Compatibilidad con iPhone XS, XR, & Todos los nuevos modelos (2018+)*
                         <button type="button" class="pb-color-swatch"
                                 data-color="blanco"
                                 style="--swatch-color: #ffffff;"
-                                aria-label="Blanco" aria-checked="true" role="radio"
+                                aria-label="Blanco" aria-checked="false" role="radio"
                                 onclick="selectPbColor('blanco')"></button>
 
                        
@@ -3361,12 +3361,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
             },
             plateado: {
                 name: 'Plateado',
-                image: 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/tarjetas-genericas/Silver_Card_Packaging.png',
+                image: 'https://ik.imagekit.io/bebell/NFC%20Technology/Productos%20NFC/Product-Images/Silver%20Card%20Packaging.webp',
                 link: 'https://shop.productos-nfc.com/cart/add/b8PRlJ0Y?disable_backlinks'
             },
             dorado: {
                 name: 'Dorado',
-                image: 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/tarjetas-genericas/Gold_Card_Packaging.png',
+                image: 'https://ik.imagekit.io/bebell/NFC%20Technology/Productos%20NFC/Product-Images/Gold_Card_Packaging.png',
                 link: 'https://shop.productos-nfc.com/cart/add/b8PRlJ0Y?disable_backlinks'
             },
             azul: {
