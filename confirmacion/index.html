@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Gracias por tu compra! | NFC Technology</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --accent:       #967e2d;
+    --accent-hover: #ab9239;
+    --accent-light: #c9b25e;
+    --accent-dark:  #6f5d21;
+    --ink:          #1f1f1f;
+    --muted:        #6b7280;
+    --line:         #e5e7eb;
+    --bg:           #000;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{ margin:0; padding:0; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    padding: 48px 20px 80px;
+  }
+
+  h1, h2, h3{ font-family: 'Poppins', sans-serif; margin: 0; }
+
+  /* ============== PAGE SHELL ============== */
+  .page{
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .brand{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .brand img{ height: 42px; width: auto; display: block; }
+
+  .card{
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 48px 40px;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  /* ============== HEADER ============== */
+.check-wrap{
+  display:flex;
+  justify-content:center;
+  margin-bottom: 24px;
+}
+
+/* The wrapper is now a positioning context for the halo layers */
+.check-ring{
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e6d494, #967e2d);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 10px 30px -8px rgba(150,126,45,.55);
+  animation: popIn .6s cubic-bezier(.22,1.4,.36,1) both;
+  isolation: isolate;
+}
+
+/* The check SVG must sit above the animated halos */
+.check-ring svg{
+  position: relative;
+  z-index: 3;
+  width: 38px; height: 38px;
+  stroke: #fff;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: drawCheck .55s .35s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+/* ---------- 1. Expanding halo rings ---------- */
+.ring{
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent-light);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: pulseRing 3s cubic-bezier(.22,1,.36,1) infinite;
+}
+.ring-2{ animation-delay: 1s;  }
+.ring-3{ animation-delay: 2s;  }
+
+@keyframes pulseRing{
+  0%   { transform: scale(1);   opacity: .55; border-width: 2px; }
+  70%  { transform: scale(2.2); opacity: 0;   border-width: 1px; }
+  100% { transform: scale(2.2); opacity: 0;   border-width: 1px; }
+}
+
+/* ---------- 2. Soft breathing glow ---------- */
+.glow{
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+              rgba(201,178,94,.55) 0%,
+              rgba(150,126,45,.25) 45%,
+              transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(2px);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes breathe{
+  0%, 100% { transform: scale(1);   opacity: .8; }
+  50%      { transform: scale(1.18); opacity: .45; }
+}
+
+/* ---------- 3. Rotating conic shimmer around the disc ---------- */
+.shimmer{
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(255,255,255,.7) 20deg,
+      transparent 60deg,
+      transparent 180deg,
+      rgba(255,255,255,.5) 200deg,
+      transparent 240deg,
+      transparent 360deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%);
+          mask: radial-gradient(circle, transparent 58%, #000 60%);
+  animation: rotateShimmer 5s linear infinite;
+  opacity: .85;
+}
+
+@keyframes rotateShimmer{
+  to { transform: rotate(360deg); }
+}
+
+  @keyframes popIn{
+    0%   { transform: scale(.4); opacity: 0; }
+    100% { transform: scale(1);  opacity: 1; }
+  }
+  @keyframes drawCheck{
+    to{ stroke-dashoffset: 0; }
+  }
+
+  .headline{
+    text-align:center;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    margin-bottom: 12px;
+  }
+
+  .subline{
+    text-align:center;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 52ch;
+    margin: 0 auto 40px;
+  }
+
+  .subline strong{ color: var(--ink); font-weight: 600; }
+  
+  
+  
+  @media (prefers-reduced-motion: reduce){
+  .ring, .glow, .shimmer{ animation: none !important; }
+  .ring{ opacity: 0 !important; }
+  .glow{ opacity: .4 !important; }
+  .shimmer{ opacity: 0 !important; }
+}
+  
+
+  /* ============== NEXT STEPS ============== */
+  .steps-title{
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+.steps{
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+  position: relative;
+}
+
+/* Base (dim) track */
+.steps::before{
+  content:"";
+  position:absolute;
+  top: 16px; bottom: 16px;
+  left: 15px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-light), transparent);
+  opacity: .25;
+  border-radius: 2px;
+}
+
+/* Animated fill that sweeps top → bottom */
+.steps::after{
+  content:"";
+  position:absolute;
+  top: 16px;
+  left: 15px;
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg,
+              var(--accent-dark),
+              var(--accent) 40%,
+              var(--accent-light) 100%);
+  box-shadow: 0 0 8px rgba(150,126,45,.55);
+  transition: height 2.2s cubic-bezier(.22,1,.36,1);
+}
+
+
+
+
+.steps.is-revealed::after{
+  height: calc(100% - 32px);
+  animation: linePulse 3s ease-in-out infinite 2.2s;
+}
+
+@keyframes linePulse{
+  0%   { background-position: 0 -100%; }
+  100% { background-position: 0 100%; }
+}
+
+.step-num{
+  transform: scale(0);
+  opacity: 0;
+  transition: transform .5s cubic-bezier(.22,1.4,.36,1),
+              opacity .35s ease,
+              border-color .3s ease,
+              background .3s ease;
+}
+
+.steps.is-revealed .step-num{
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Stagger each number by 220ms so they appear as the line travels down */
+.steps.is-revealed .step:nth-child(1) .step-num{ transition-delay: .0s; }
+.steps.is-revealed .step:nth-child(2) .step-num{ transition-delay: .22s; }
+.steps.is-revealed .step:nth-child(3) .step-num{ transition-delay: .44s; }
+.steps.is-revealed .step:nth-child(4) .step-num{ transition-delay: .66s; }
+.steps.is-revealed .step:nth-child(5) .step-num{ transition-delay: .88s; }
+.steps.is-revealed .step:nth-child(6) .step-num{ transition-delay: 1.10s; }
+.steps.is-revealed .step:nth-child(7) .step-num{ transition-delay: 1.32s; }
+
+
+@media (prefers-reduced-motion: reduce){
+  .steps::after{
+    transition: none !important;
+    animation: none !important;
+  }
+  .steps.is-revealed::after{
+    height: calc(100% - 32px);
+  }
+  .step-num{
+    transform: scale(1) !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+
+
+  .step{
+    position: relative;
+    padding-left: 48px;
+    padding-bottom: 22px;
+    display: flex;
+    gap: 0;
+  }
+  .step:last-child{ padding-bottom: 0; }
+
+  .step-num{
+    position: absolute;
+    left: 0; top: 0;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--accent-light);
+    color: var(--accent-dark);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .step-body{ padding-top: 4px; }
+
+  .step-title{
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.4;
+    margin: 0 0 4px;
+  }
+
+  .step-desc{
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .step-desc a{
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent-light);
+  }
+  .step-desc a:hover{ color: var(--accent); }
+
+  .highlight{
+    display:inline-block;
+    background: rgba(150,126,45,.1);
+    color: var(--accent-dark);
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: .92em;
+  }
+
+  /* ============== ACTIONS ============== */
+  .actions{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  }
+
+  .btn-primary{
+    background: linear-gradient(180deg,#e6d494 0%,#c9b25e 16%,#a8903a 42%,#967e2d 58%,#7c6824 82%,#6b5a20 100%);
+    color: #fff;
+    border: 1px solid #dccb8d;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.7);
+    text-shadow: 0 1px 1px rgba(255,255,255,.35);
+  }
+  .btn-primary:hover{
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 12px 24px -6px rgba(150,126,45,.55), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+
+  .btn-ghost{
+    background: #fff;
+    color: var(--accent-dark);
+    border: 1px solid rgba(150,126,45,.35);
+  }
+  .btn-ghost:hover{
+    background: rgba(150,126,45,.06);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .btn svg{ width: 16px; height: 16px; flex-shrink: 0; }
+
+  .footer-note{
+    text-align: center;
+    margin-top: 28px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .footer-note a{ color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+  .footer-note a:hover{ text-decoration: underline; }
+
+  /* ============== CONFETTI POPUP ============== */
+  .confetti-overlay{
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .confetti-overlay.is-visible{
+    display: flex;
+    opacity: 1;
+  }
+
+  .confetti-popup{
+    background: #fff;
+    border-radius: 22px;
+    padding: 36px 32px;
+    max-width: 380px;
+    width: calc(100% - 40px);
+    text-align: center;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.5);
+    transform: translateY(16px) scale(.95);
+    opacity: 0;
+    transition: transform .4s cubic-bezier(.22,1.3,.36,1), opacity .3s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .confetti-overlay.is-visible .confetti-popup{
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .popup-emoji{
+    font-size: 48px;
+    line-height: 1;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .popup-title{
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -.01em;
+  }
+
+  .popup-text{
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .popup-btn{
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 999px;
+    background: #1f1f1f;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .popup-btn:hover{
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  #confettiCanvas{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width: 560px){
+    body{ padding: 24px 14px 60px; }
+    .card{ padding: 32px 22px; border-radius: 16px; }
+    .headline{ font-size: 24px; }
+    .subline{ font-size: 14px; margin-bottom: 32px; }
+    .step{ padding-left: 42px; }
+    .step-num{ width: 28px; height: 28px; font-size: 12px; }
+    .steps::before{ left: 13px; }
+    .btn{ width: 100%; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- Brand -->
+  <div class="brand">
+    <img
+      src="https://bucket.mlcdn.com/a/3336/3336910/images/5b58761ff3286e26799633e5dc207fd3510cd8fc.png"
+      alt="NFC Technology">
+  </div>
+
+  <!-- Confirmation Card -->
+  <main class="card">
+
+    <!-- Check icon -->
+    <div class="check-wrap">
+  <div class="check-ring">
+    <!-- Animated halo rings behind the checkmark -->
+    <span class="ring ring-1"></span>
+    <span class="ring ring-2"></span>
+    <span class="ring ring-3"></span>
+    <!-- Soft pulsing glow -->
+    <span class="glow"></span>
+    <!-- Rotating conic shimmer -->
+    <span class="shimmer"></span>
+
+    <!-- Check icon (kept on top) -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+    </svg>
+  </div>
+</div>
+
+
+
+
+    <h1 class="headline">¡Gracias por tu compra!</h1>
+    
+    <p class="subline">
+      Tu pedido fue recibido correctamente. A continuación te explicamos
+      <strong>qué esperar</strong> en los próximos días.
+    </p>
+    
+
+    <!-- Next steps -->
+    <h2 class="steps-title">¿Qué sucede ahora?</h2>
+
+    <ol class="steps">
+
+      <li class="step">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <p class="step-title">Verifica tu bandeja de entrada</p>
+          <p class="step-desc">
+            Revisa tu correo principal, la carpeta de <strong>spam</strong> y/o
+            <strong>correos no deseados</strong> para encontrar tu recibo y número de orden.
+          </p>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <p class="step-title">Agréganos a tus contactos de confianza</p>
+          <p class="step-desc">
+            Añade <a href="mailto:soporte@tarjeta-digital.site">soporte@tarjeta-digital.site</a>
+            a tu lista de remitentes seguros para que no se pierda ninguna actualización.
+          </p>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <p class="step-title">Recibirás una propuesta de diseño</p>
+          <p class="step-desc">
+            Te enviaremos un correo con el <strong>diseño propuesto</strong> de tu tarjeta
+            para revisión y aprobación antes de producir.
+          </p>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="step-num">4</span>
+        <div class="step-body">
+          <p class="step-title">Aprobación y producción</p>
+          <p class="step-desc">
+            Una vez aprobado el diseño, tu pedido pasa a producción y queda en espera
+            de <strong>impresión o grabado láser</strong>.
+          </p>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="step-num">5</span>
+        <div class="step-body">
+          <p class="step-title">Creamos tu Perfil de Contacto Digital</p>
+          <p class="step-desc">
+            Nuestro equipo comenzará a trabajar en el diseño de tu
+            <strong>Perfil de Contacto Digital</strong> (Contact Digital Profile).
+          </p>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="step-num">6</span>
+        <div class="step-body">
+          <p class="step-title">Envío de tu pedido</p>
+          <p class="step-desc">
+            Tu pedido será enviado en un plazo máximo aproximado de
+            <span class="highlight">15 días hábiles</span>.
+          </p>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="step-num">7</span>
+        <div class="step-body">
+          <p class="step-title">Déjanos tu reseña</p>
+          <p class="step-desc">
+            Cuando recibas tu pedido, nos encantaría conocer tu experiencia.
+            ¡Déjanos una reseña y ayúdanos a seguir mejorando!
+          </p>
+        </div>
+      </li>
+
+    </ol>
+
+    <!-- Actions -->
+    <div class="actions">
+      <a href="https://wa.me/18493523970" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        Contactar soporte
+      </a>
+      <a href="https://shop.tarjeta-digital.site" class="btn btn-ghost">
+        Volver a la tienda
+      </a>
+    </div>
+
+    <p class="footer-note">
+      ¿Tienes dudas? Escríbenos a
+      <a href="mailto:soporte@tarjeta-digital.site">soporte@tarjeta-digital.site</a>
+    </p>
+
+  </main>
+</div>
+
+<!-- ================= CONFETTI POPUP ================= -->
+<div class="confetti-overlay" id="confettiOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="confetti-popup">
+    <span class="popup-emoji">🎉</span>
+    <h2 class="popup-title" id="popupTitle">¡Felicidades!</h2>
+    <p class="popup-text">
+      Tu pedido ha sido confirmado con éxito. Sigue los pasos que te mostramos a continuación para estar al tanto de todo.
+    </p>
+    <button class="popup-btn" id="popupClose">Ver siguientes pasos</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. CONFETTI ENGINE (vanilla, no dependencies)
+   ========================================================= */
+(function () {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animationId = null;
+  let running = false;
+
+  const COLORS = [
+    '#967e2d', '#c9b25e', '#e6d494', '#ab9239',
+    '#f5d547', '#6f5d21', '#ffd966', '#ffffff'
+  ];
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function rand(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function createBurst(originX, originY, count) {
+    for (let i = 0; i < count; i++) {
+      const angle = rand(-Math.PI, 0);          // upward-ish
+      const speed = rand(6, 16);
+      particles.push({
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed * rand(.4, 1.2),
+        vy: Math.sin(angle) * speed * rand(.4, 1.2),
+        size: rand(6, 12),
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        rotation: rand(0, Math.PI * 2),
+        rotSpeed: rand(-0.25, 0.25),
+        gravity: 0.28,
+        drag: 0.985,
+        life: 0,
+        maxLife: rand(120, 200),
+        shape: Math.random() > 0.35 ? 'rect' : 'circle'
+      });
+    }
+  }
+
+  function drawParticle(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.fillStyle = p.color;
+
+    if (p.shape === 'rect') {
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function step() {
+    if (!running) return;
+
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.vx *= p.drag;
+      p.vy = p.vy * p.drag + p.gravity;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rotation += p.rotSpeed;
+      p.life++;
+
+      const fadeStart = p.maxLife * 0.65;
+      const alpha = p.life > fadeStart
+        ? 1 - (p.life - fadeStart) / (p.maxLife - fadeStart)
+        : 1;
+
+      ctx.globalAlpha = Math.max(0, alpha);
+      drawParticle(p);
+      ctx.globalAlpha = 1;
+
+      if (p.life > p.maxLife || p.y > window.innerHeight + 40) {
+        particles.splice(i, 1);
+      }
+    }
+
+    if (particles.length > 0) {
+      animationId = requestAnimationFrame(step);
+    } else {
+      stop();
+    }
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    resize();
+    particles = [];
+
+    // Two side cannons + a center burst
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    createBurst(w * 0.15, h * 0.95, 90);
+    createBurst(w * 0.85, h * 0.95, 90);
+    setTimeout(() => createBurst(w * 0.5, h * 0.55, 70), 150);
+    setTimeout(() => createBurst(w * 0.5, h * 0.45, 50), 350);
+
+    animationId = requestAnimationFrame(step);
+  }
+
+  function stop() {
+    running = false;
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+
+  // expose
+  window.__confetti = { start, stop };
+})();
+
+
+/* =========================================================
+   2. POPUP CONTROLLER
+   ========================================================= */
+(function () {
+  const overlay    = document.getElementById('confettiOverlay');
+  const closeBtn   = document.getElementById('popupClose');
+  const STORAGE_KEY = 'order_confirmed_popup_shown';
+
+  function openPopup() {
+    overlay.classList.add('is-visible');
+    document.body.style.overflow = 'hidden';
+    // Small delay so the popup is visible before confetti launches
+    setTimeout(() => window.__confetti.start(), 80);
+  }
+
+  function closePopup() {
+    overlay.classList.remove('is-visible');
+    document.body.style.overflow = '';
+    window.__confetti.stop();
+  }
+
+  closeBtn.addEventListener('click', closePopup);
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closePopup();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('is-visible')) {
+      closePopup();
+    }
+  });
+
+  // Show once per session — remove the sessionStorage check if you
+  // want it to fire on every reload during testing.
+  let alreadyShown = false;
+  try { alreadyShown = sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) {}
+
+  if (!alreadyShown) {
+    window.addEventListener('load', () => {
+      setTimeout(openPopup, 300);
+      try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+    });
+  }
+})();
+</script>
+
+
+
+<script>
+(function () {
+  const steps = document.querySelector('.steps');
+  if (!steps) return;
+
+  // If IntersectionObserver isn't supported, just show it.
+  if (!('IntersectionObserver' in window)) {
+    steps.classList.add('is-revealed');
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Small delay so the user actually sees the line start from the top
+        setTimeout(() => steps.classList.add('is-revealed'), 150);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  io.observe(steps);
+})();
+</script>
+
+
+</body>
+</html>
