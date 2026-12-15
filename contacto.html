@@ -1434,100 +1434,6 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
   }
 
 
-/* =========================================================
-   CONTACT BANNER — DARK SUPPORT STRIP
-   ========================================================= */
-.contact-banner{
-  position: relative;
-  background: radial-gradient(circle at 50% 50%, #1a1a1f 0%, #0b0b0e 60%, #000 100%);
-  overflow: hidden;
-  margin-bottom: 4rem;
-}
-
-/* Gold glow line at top (matches footer/hero) */
-.contact-banner__glow{
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(to right, transparent, #ab9239, transparent);
-}
-
-.contact-banner__inner{
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  position: relative;
-  z-index: 2;
-}
-
-.contact-banner__copy{
-  max-width: 520px;
-}
-
-.contact-banner__eyebrow{
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: #c9b25e;
-  background: rgba(171,146,57,.12);
-  border: 1px solid rgba(171,146,57,.35);
-  padding: .4rem .85rem;
-  border-radius: 999px;
-  margin-bottom: 1rem;
-}
-.contact-banner__eyebrow i,
-.contact-banner__eyebrow svg{
-  width: 14px;
-  height: 14px;
-  stroke-width: 2;
-}
-
-.contact-banner__title{
-  font-family: 'Poppins', sans-serif;
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -.02em;
-  line-height: 1.2;
-  margin: 0 0 .6rem 0;
-}
-
-.contact-banner__desc{
-  font-size: .95rem;
-  line-height: 1.55;
-  color: rgba(255,255,255,.65);
-  margin: 0;
-}
-
-.contact-banner__img{
-  height: 160px;
-  width: auto;
-  object-fit: contain;
-  flex: 0 0 auto;
-  filter: drop-shadow(0 10px 30px rgba(0,0,0,.6));
-}
-
-@media (max-width: 780px){
-  .contact-banner__inner{
-    flex-direction: column;
-    text-align: center;
-    padding: 2rem 1.25rem;
-  }
-  .contact-banner__copy{ max-width: 100%; }
-  .contact-banner__img{ height: 130px; }
-}
-
-
 
 /* =========================================================
    CONTACT — LUCIDE ICON STYLING
@@ -1584,14 +1490,16 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 }
 
 /* Submit button icon */
-.contact-submit .btn-icon{
+.btn-metal .btn-icon{
   width: 18px;
   height: 18px;
   stroke-width: 2;
   transition: transform .2s ease;
 }
-.contact-submit:hover .btn-icon{
-  transform: translateX(3px) rotate(-8deg);
+
+  
+.btn-metal:hover .btn-icon{
+  transform: translate(5px, -5px) rotate(-8deg);
 }
 
 /* Remove the old inline-svg color rule that no longer applies */
