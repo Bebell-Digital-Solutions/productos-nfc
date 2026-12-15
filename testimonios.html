@@ -778,6 +778,51 @@ h1,h2,h3,h4,h5,h6{ font-family: 'Poppins', sans-serif; }
 
 
 
+/* Compact submenu (Recursos) — single column, shrink to content */
+.navbar__submenu--compact {
+  width: max-content;
+  min-width: 0;
+  display: block;
+}
+
+.navbar__submenu--compact .navbar__submenu-links {
+  width: max-content;
+  min-width: 0;
+}
+
+.navbar__submenu--compact .navbar__submenu-links a {
+  white-space: nowrap;
+}
+
+
+@media (max-width: 768px) {
+  .navbar__submenu--two-cols {
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+    left: auto;
+    transform: none;
+  }
+
+  .navbar__submenu--two-cols .navbar__submenu-links {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    width: auto;
+    margin-inline: 0;
+    justify-content: flex-start;
+    column-gap: 0;
+  }
+
+  .navbar__submenu--two-cols .navbar__submenu-links a {
+    white-space: normal;
+  }
+}
+
+
+
+  
+
   
 
 /* ---------- TRANSLATE ICON ---------- */
