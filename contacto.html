@@ -3190,8 +3190,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
    ========================================================= */
 (function () {
   // 🔑 Replace these with your EmailJS credentials
-  const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
-  const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+  const EMAILJS_PUBLIC_KEY  = 'TZSYFmdWTEJOvDi0g';
+  const EMAILJS_SERVICE_ID  = 'service_xtd53id';
   const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
 
   if (typeof emailjs === 'undefined') {
@@ -3283,14 +3283,22 @@ document.getElementById('year').textContent = new Date().getFullYear();
       showStatus('¡Mensaje enviado! Te responderemos pronto.', 'success');
       form.reset();
     } catch (err) {
-      console.error('EmailJS error:', err);
-      showStatus('No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.', 'error');
-    } finally {
+  console.error('EmailJS error:', err);
+  const msg = err?.text?.includes('domain')
+    ? 'Este dominio no está autorizado. Contacta a soporte.'
+    : 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.';
+  showStatus(msg, 'error');
+} finally {
       submit.disabled = false;
       submit.classList.remove('loading');
     }
   });
+
+    /* ---------- DYNAMIC YEAR ---------- */
+  const y = document.getElementById('contactYear');
+  if (y) y.textContent = new Date().getFullYear();
 })();
+  
 </script>
 
 
