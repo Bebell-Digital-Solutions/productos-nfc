@@ -836,8 +836,20 @@ h1,h2,h3,h4,h5,h6{ font-family: 'Poppins', sans-serif; }
 }
 
 
+/* Compact submenu (Recursos) — single column, shrink to content */
+.navbar__submenu--compact {
+  width: max-content;
+  min-width: 0;
+}
 
+.navbar__submenu--compact .navbar__submenu-links {
+  width: max-content;
+  min-width: 0;
+}
 
+.navbar__submenu--compact .navbar__submenu-links a {
+  white-space: nowrap;
+}
 
    
 
@@ -1057,6 +1069,9 @@ h1,h2,h3,h4,h5,h6{ font-family: 'Poppins', sans-serif; }
   }
 }
 
+
+
+   
 @media (max-width: 480px){
   .navbar__inner{ padding: 0 16px; }
   .navbar__logo img{ width: 260px; }
@@ -1825,18 +1840,18 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
             <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <ul class="navbar__submenu">
-          <li class="navbar__submenu-links">
-            <a href="https://shop.tarjeta-digial.site/recursos/noticias-y-blog">
-              <i data-lucide="newspaper"></i>
-              Noticias y Blog
-            </a>
-            <a href="https://shop.tarjeta-digial.site/recursos/club-de-afiliados">
-              <i data-lucide="users"></i>
-              Club de Afiliados
-            </a>
-          </li>
-        </ul>
+        <ul class="navbar__submenu navbar__submenu--compact">
+  <li class="navbar__submenu-links">
+    <a href="https://shop.tarjeta-digial.site/recursos/noticias-y-blog">
+      <i data-lucide="newspaper"></i>
+      Noticias y Blog
+    </a>
+    <a href="https://shop.tarjeta-digial.site/recursos/club-de-afiliados">
+      <i data-lucide="users"></i>
+      Club de Afiliados
+    </a>
+  </li>
+</ul>
       </div>
 
       <!-- Translation icon -->
@@ -1865,6 +1880,16 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 
 
 
+
+
+
+
+
+
+
+
+
+   
 
 
 
