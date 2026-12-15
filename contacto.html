@@ -3194,7 +3194,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const EMAILJS_SERVICE_ID  = 'service_xtd53id';
   const EMAILJS_TEMPLATE_ID = 'template_ivnsuc2';
 
-  if (typeof emailjs === 'undefined') {
+   if (typeof emailjs === 'undefined') {
     console.warn('EmailJS SDK not loaded');
     return;
   }
@@ -3223,7 +3223,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
     status.className = 'contact-status ' + (type || '');
 
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+    // ✅ Scope Lucide to ONLY the status element (won't kill button animation)
+    if (typeof lucide !== 'undefined') {
+      status.querySelectorAll('[data-lucide]').forEach(el => {
+        lucide.createIcons({ nodes: [el] });
+      });
+    }
   };
 
   /* ---------- Validation ---------- */
@@ -3236,7 +3241,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
       if (empty) ok = false;
     });
 
-    // Basic email check
     const emailEl = form.querySelector('#cf-email');
     if (emailEl && emailEl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
       emailEl.classList.add('error');
@@ -3283,22 +3287,21 @@ document.getElementById('year').textContent = new Date().getFullYear();
       showStatus('¡Mensaje enviado! Te responderemos pronto.', 'success');
       form.reset();
     } catch (err) {
-  console.error('EmailJS error:', err);
-  const msg = err?.text?.includes('domain')
-    ? 'Este dominio no está autorizado. Contacta a soporte.'
-    : 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.';
-  showStatus(msg, 'error');
-} finally {
+      console.error('EmailJS error:', err);
+      const msg = err?.text?.includes('domain')
+        ? 'Este dominio no está autorizado. Contacta a soporte.'
+        : 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.';
+      showStatus(msg, 'error');
+    } finally {
       submit.disabled = false;
       submit.classList.remove('loading');
     }
   });
 
-    /* ---------- DYNAMIC YEAR ---------- */
+  /* ---------- DYNAMIC YEAR ---------- */
   const y = document.getElementById('contactYear');
   if (y) y.textContent = new Date().getFullYear();
 })();
-  
 </script>
 
 
