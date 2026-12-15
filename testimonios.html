@@ -1054,6 +1054,86 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 }
 
 
+
+
+
+
+
+
+
+
+
+    /* =========================================================
+      HERO SECTION BANNER
+       ========================================================= */
+
+
+
+  /* Banner 1: Full-width background layer + centered hero image */
+  .banner-hero {
+    position: relative;
+    width: 100%;
+    background-color: #000;
+    background-image: url('/assets/banners/brick-wall-background.webp'); /* ← replace with your background image URL */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 30px 0;
+    overflow: hidden;
+  }
+
+  .banner-hero__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .banner-hero__inner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+/* Banner 2: Full-width black background, inner content capped at 1200px */
+.banner-black-wrap {
+  width: 100%;
+  background-color: #000000;   /* ← full-viewport black background */
+  position: relative;   /* ← required so the glow line anchors here */
+}
+
+.banner-black {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  background-color: #000000;   /* ensures black behind the image too */
+}
+
+.banner-black img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+  /* Ensure banners scale down gracefully on small screens */
+  @media (max-width: 1240px) {
+    .banner-black {
+      max-width: 100%;
+    }
+  }
+
+
+
+
+
+
+
+
+
+  
+
 /* =========================================================
    9. ACCESIBILIDAD / MOVIMIENTO REDUCIDO
    ========================================================= */
@@ -2171,6 +2251,58 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 
 
 
+
+
+
+<!-- ==========================================
+     HERO SECTION BANNERS
+     ========================================== -->
+
+
+<div class="banner-hero">
+  <div class="banner-hero__inner reveal">
+    <img
+      src="/assets/banners/reseñas-banner.webp"
+      alt="Black Friday — Tarjetas NFC"
+      width="1200"
+      height="auto"
+      loading="eager"
+    />
+  </div>
+</div>
+
+<!-- Banner 2: Full-width black background + centered image (max 1200px, 0 padding) -->
+<div class="banner-black-wrap">
+
+  
+      <!-- Top glowing line -->
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ab9239] to-transparent z-30"></div>
+  
+
+  <div class="banner-black reveal">
+    <img
+      src="/assets/banners/social-proof-banner-nfc-4.webp"
+      alt="Tarjetas NFC — Oferta Black Friday"
+      width="1200"
+      height="auto"
+      loading="lazy"
+    />
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
 
 
 
