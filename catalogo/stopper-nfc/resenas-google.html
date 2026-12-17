@@ -2127,6 +2127,15 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
             <div class="pb-gallery">
                 <div class="pb-main-img-container reveal">
                     <img id="pb-main-image" class="pb-main-img tilt-card" src="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC-Stopper-blanco.png" alt="Hablador Reseñas Google NFC">
+                    
+                    
+                    
+                      <video id="pb-main-video" class="pb-main-img tilt-card"
+         style="display:none;"
+         muted loop playsinline controls>
+  </video>
+  
+  
                 </div>
                 
                 
@@ -2147,8 +2156,8 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
                     <!-- Imagen 2 -->
             
                                   <img class="pb-thumb" 
-                         src="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/black-nfc-stopper-google.webp" 
-                         onclick="changePbImage(this, 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/black-nfc-stopper-google.webp')"                          
+                         src="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC-Stopper-negro.png" 
+                         onclick="changePbImage(this, 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC-Stopper-negro.png')"                          
                          alt="Hablador Reseñas Google​ NFC">
                          
               
@@ -2174,8 +2183,8 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
                     <!-- Imagen 4 -->           
                     
        <img class="pb-thumb" 
-                         src="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC%20Stopper%20%20copy.png" 
-                         onclick="changePbImage(this, 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC%20Stopper%20%20copy.png')"                          
+                         src="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC%20Stopper%20%20(2).png" 
+                         onclick="changePbImage(this, 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC%20Stopper%20%20(2).png')"                          
                          alt="Hablador Reseñas Google NFC">                         
                     
                                     
@@ -2195,13 +2204,13 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
   
   
      <!-- Imagen 6 -->   
-   
 <video class="pb-thumb"
        src="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC%20Stopper%20.mp4"
        muted
        loop
-       autoplay
        playsinline
+       preload="metadata"
+       poster="https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC-Stopper-video-thumbnail.webp?updatedAt=1797544401844"
        onclick="changePbImage(this, 'https://ik.imagekit.io/nfctechnology/NFC-TECHNOLOGY-PRODUCTS/stoppers-nfc/NFC%20Stopper%20.mp4')">
 </video>
   
@@ -3043,7 +3052,45 @@ Al interactuar con el dispositivo, tus clientes serán dirigidos directamente a 
   lucide.createIcons();
   
   
-  
+  /* ---------------------------------------------------------
+   PRODUCT GALLERY — supports both <img> and <video>
+   --------------------------------------------------------- */
+function changePbImage(thumb, src) {
+  const img   = document.getElementById('pb-main-image');
+  const video = document.getElementById('pb-main-video');
+  if (!img) return;
+
+  // Update active thumbnail state
+  document.querySelectorAll('.pb-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+
+  // Detect if the source is a video by extension
+  const isVideo = /\.(mp4|webm|mov|ogg)(\?|$)/i.test(src);
+
+  if (isVideo) {
+    // Hide image, show video
+    img.style.display = 'none';
+    if (video) {
+      video.style.display = 'block';
+      if (video.src !== src) video.src = src;
+      video.currentTime = 0;
+      video.play().catch(() => {}); // autoplay may be blocked; user can press play
+    }
+  } else {
+    // Hide video, show image
+    if (video) {
+      video.pause();
+      video.style.display = 'none';
+      video.removeAttribute('src');
+      video.load(); // release the video resource
+    }
+    img.style.display = 'block';
+    img.src = src;
+    img.alt = thumb.alt || 'Hablador Reseñas Google NFC';
+  }
+}
+
+
 /* ---------------------------------------------------------
    A. NAVBAR — hamburguesa, acordeones y previews
    --------------------------------------------------------- */
@@ -3519,19 +3566,30 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 
     <script>
-    function changePbImage(thumbElement, newSrc) {
-        const mainImg = document.getElementById('pb-main-image');
-        if (!mainImg) return;
-        mainImg.style.opacity = '0.4';
-        setTimeout(() => {
-            mainImg.src = newSrc;
-            mainImg.style.opacity = '1';
-        }, 150);
-
-        const thumbs = document.querySelectorAll('.pb-thumb');
-        thumbs.forEach(el => el.classList.remove('active'));
-        thumbElement.classList.add('active');
-    }
+    function changePbImage(thumb, src) {
+  const img = document.getElementById('pb-main-image');
+  const video = document.getElementById('pb-main-video');
+  
+  // Update active thumbnail state
+  document.querySelectorAll('.pb-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+  
+  // Check if the source is a video
+  const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(src);
+  
+  if (isVideo) {
+    img.style.display = 'none';
+    video.style.display = 'block';
+    video.src = src;
+    video.play().catch(() => {}); // autoplay may be blocked
+  } else {
+    video.style.display = 'none';
+    video.pause();
+    video.removeAttribute('src');
+    img.style.display = 'block';
+    img.src = src;
+  }
+}
 </script>
     
     
