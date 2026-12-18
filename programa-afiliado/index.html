@@ -1951,13 +1951,19 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
   width: 100%;
   border: none;
   display: block;
-  min-height: 600px;   /* fallback before resize kicks in */
+  height: 2600px;  
   overflow: hidden;    /* hide internal scrollbar */
 }
 
 
 .iframe-container-full iframe::-webkit-scrollbar {
   display: none;              /* Chrome/Safari */
+}
+
+	@media (max-width: 768px) {
+  .iframe-container-full iframe {
+    height: 3600px;
+  }
 }
 
     </style>
@@ -3368,12 +3374,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/@iframe-resizer/parent@5/dist/iframeResizer.min.js"></script>
-<script>
-  iFrameResize({ log: false, checkOrigin: false }, '.iframe-container-full iframe');
-</script>
-    
-    
+
 
 </body>
 </html>
