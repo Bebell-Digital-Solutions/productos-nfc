@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFC Technology — Tarjetas de Contacto NFC Personalizadas en Santo Domingo</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              gold: '#B39642',
+              goldLight: '#D4B75B',
+              star: '#EAB308',
+              dark: '#080808',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+
+
+  <style>
+    /* Custom Background Image with Dark Vignette Overlay for Readability */
+    .hero-bg {
+      background-color: #080808;
+      background-image:
+        linear-gradient(90deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.65) 55%, rgba(5, 5, 5, 0.78) 100%),
+        url('https://bucket.mlcdn.com/a/3336/3336910/images/cc22ad61e2ee0777b13492321845a5b0d1242e75.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+
+
+    /* Staggered Reveal Animations (Left Column) */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+
+
+
+    /* Zoom-Out-From-Back Reveal Animation (Right Image in Exact Position) */
+    .reveal-zoom {
+      opacity: 0;
+      transform: scale(0.75);
+      filter: blur(6px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+
+
+
+    body.page-ready .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    
+    body.page-ready .reveal-zoom {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+    
+    
+
+    /* Staggered Delays */
+    .delay-100 { transition-delay: 80ms; }
+    .delay-200 { transition-delay: 180ms; }
+    .delay-300 { transition-delay: 280ms; }
+    .delay-400 { transition-delay: 380ms; }
+    .delay-500 { transition-delay: 480ms; }
+    .delay-600 { transition-delay: 580ms; }
+
+
+
+    /* Typewriter Cursor Blink */
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    
+    .type-cursor {
+      animation: cursorBlink 0.85s infinite;
+    }
+
+    /* Subtle Float for Hero Visual */
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: subtleFloat 5s ease-in-out infinite;
+    }
+    
+  </style>
+  
+  
+</head>
+<body class="bg-brand-dark text-white font-sans antialiased selection:bg-brand-gold selection:text-black overflow-x-hidden">
+
+
+
+
+
+
+
+  <!-- 2-Column Hero Section -->
+  <section class="hero-bg relative min-h-screen flex items-center overflow-hidden">
+  
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+    
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Social Proof, Headline, Typewriter, Tags & CTA -->
+        <div class="order-2 lg:order-1 lg:col-span-7 space-y-6">
+
+          <!-- Social Proof Section (Avatars + Stars + Google Reviews) -->
+          <div class="reveal-item delay-100 flex flex-wrap items-center gap-3.5">
+            <!-- Overlapping Circle Profile Avatars -->
+            <div class="flex -space-x-2.5">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                alt="Cliente satisfecho"
+                class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                alt="Cliente satisfecha"
+                class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                alt="Cliente satisfecho"
+                class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
+              />
+              
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80"
+                alt="Cliente satisfecha"
+                class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
+              />
+              
+               <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80"
+                alt="Cliente satisfecha"
+                class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
+              />
+              
+              
+            </div>
+
+
+
+
+
+            <!-- Stars & Review Count -->
+            <a href="#reviews" class="group flex flex-col">
+              <div class="flex items-center gap-0.5" aria-label="Calificación 5 de 5 estrellas">
+              
+                <svg class="w-8 h-8 text-brand-star fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-8 h-8 text-brand-star fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-8 h-8 text-brand-star fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-8 h-8 text-brand-star fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-8 h-8 text-brand-star fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              
+              <span class="text-xs sm:text-sm font-medium text-gray-200 group-hover:text-brand-goldLight transition-colors mt-0.5">
+                + 50 reseñas en Google
+              </span>
+            </a>
+            
+          </div>
+          
+          
+          
+          
+          
+          
+          
+
+          <!-- Main Headline -->
+          <h1 class="reveal-item delay-200 text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold tracking-tight leading-[1.12] text-white">
+            Tarjetas de Contacto<br />
+            <span class="text-brand-gold">NFC</span> Personalizadas<br />
+            en Santo Domingo
+          </h1>
+
+          <!-- Typewriter Animation with Left Vertical Gold Line -->
+          <div class="reveal-item delay-300 flex items-center gap-3.5 min-h-[2.5rem]">
+            <span class="w-[3px] h-12 bg-brand-gold rounded-full shrink-0"></span>
+            <div class="flex items-center">
+              <span id="typed-tag" class="text-2xl sm:text-4xl font-semibold text-brand-goldLight tracking-wide"></span>
+              
+              <span class="type-cursor inline-block w-[3px] h-7 ml-1.5 bg-brand-gold rounded-full"></span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="reveal-item delay-400 text-base sm:text-lg text-gray-200/90 leading-relaxed max-w-xl font-normal">
+            Transforma tu networking con nuestras
+            <span class="text-brand-gold font-semibold">Tarjetas de contacto NFC</span>
+            de alta calidad. Comparte tu información de contacto, redes sociales y portafolio con un simple toque. Diseños premium personalizados para reflejar tu marca o negocio.
+          </p>
+
+
+
+
+
+
+
+
+
+
+
+          <!-- Feature Tags -->
+          <div class="reveal-item delay-500 flex flex-wrap items-center gap-2.5 pt-1 max-w-[500px]">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-200 border border-brand-gold/30 backdrop-blur-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+              100% Personalizable
+            </span>
+            
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-200 border border-brand-gold/30 backdrop-blur-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+              Sin Apps
+            </span>
+            
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-200 border border-brand-gold/30 backdrop-blur-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+              iOS &amp; Android
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-200 border border-brand-gold/30 backdrop-blur-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+              Entrega en Santo Domingo
+            </span>
+          </div>
+
+
+
+         <!-- CTA Buttons -->
+<div class="reveal-item delay-600 pt-2 flex flex-wrap items-center gap-4">
+  <!-- Primary Button -->
+  <a href="#catalogo" class="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-brand-gold hover:bg-brand-goldLight text-white font-semibold text-base transition-all duration-300 shadow-[0_10px_30px_rgba(179,150,66,0.3)] hover:shadow-[0_12px_36px_rgba(179,150,66,0.5)] hover:-translate-y-0.5">
+    <span>Catálogo de Productos</span>
+    <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+    </svg>
+  </a>
+
+  <!-- Secondary Outline Button: Asistencia WhatsApp -->
+  <a href="https://wa.me/18090000000" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-2.5 px-8 py-[14px] rounded-full border border-brand-gold text-white hover:bg-brand-gold/15 hover:border-brand-goldLight font-semibold text-base transition-all duration-300 hover:-translate-y-0.5 backdrop-blur-sm">
+  
+    <svg class="w-5 h-5 text-brand-goldLight transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.87-9.88 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    
+    <span>Asistencia WhatsApp</span>
+  </a>
+</div>
+
+        </div>
+        
+        
+        
+        
+
+        <!-- Right Column: Animated GIF Showcase (Zooms Out From Back in Exact Position) -->
+        <div class="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="reveal-zoom delay-300 relative w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[440px]">
+            <!-- Soft Ambient Glow Behind Phone -->
+            <div class="absolute -inset-4 rounded-full bg-brand-gold/15 blur-3xl pointer-events-none"></div>
+
+            <!-- Provided GIF Image -->
+            <img
+              src="https://bucket.mlcdn.com/a/3336/3336910/images/a27a847c1d23c85590b29f605f5c6553964c4546.gif"
+              alt="Demostración de Tarjeta de Contacto NFC en smartphone"
+              class="relative z-10 w-full h-auto object-contain rounded-2xl drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)] animate-float"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <!-- JavaScript: Instant Hero Reveal & Typewriter Animation -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const typedEl = document.getElementById('typed-tag');
+
+      // Rotating audience phrases
+      const tags = [
+        'Para Profesionales',
+        'Para Autónomos',
+        'Para Empresarios',
+        'Para Emprendedores',
+        'Para Empresas'
+      ];
+
+      let tagIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeLoop() {
+        const currentTag = tags[tagIndex];
+
+        if (!isDeleting) {
+          typedEl.textContent = currentTag.slice(0, charIndex + 1);
+          charIndex++;
+
+          if (charIndex === currentTag.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, 1800);
+            return;
+          }
+        } else {
+          typedEl.textContent = currentTag.slice(0, charIndex - 1);
+          charIndex--;
+
+          if (charIndex === 0) {
+            isDeleting = false;
+            tagIndex = (tagIndex + 1) % tags.length;
+            setTimeout(typeLoop, 350);
+            return;
+          }
+        }
+
+        const speed = isDeleting ? 45 : 80;
+        setTimeout(typeLoop, speed);
+      }
+
+      // Trigger staggered reveal immediately
+      requestAnimationFrame(() => {
+        document.body.classList.add('page-ready');
+        setTimeout(typeLoop, 350);
+      });
+    });
+  </script>
+</body>
+</html>
