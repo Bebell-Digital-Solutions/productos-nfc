@@ -2026,6 +2026,7 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 
           <!-- Feature Tags -->
           <div class="reveal-item delay-500 flex flex-wrap items-center gap-2.5 pt-1 max-w-[500px]">
+            
             <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-200 border border-brand-gold/30 backdrop-blur-sm">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
               100% Personalizable
@@ -2040,10 +2041,7 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
               <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
               iOS &amp; Android
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-200 border border-brand-gold/30 backdrop-blur-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
-              Entrega en Santo Domingo
-            </span>
+
           </div>
 
 
@@ -2096,57 +2094,54 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 <!-- =========================================================
      STATS — CONTADORES ANIMADOS
      ========================================================= -->
-<section class="relative z-20 -mt-20 lg:-mt-24">
-  <div class="mx-auto max-w-[1200px] px-6">
+<section class="relative z-20 -mt-10 sm:-mt-14 lg:-mt-24">
+  <!-- Mobile: full-bleed (no horizontal padding, no rounding) -->
+  <div class="mx-auto w-full max-w-[1200px] px-0 sm:px-6">
 
-    <div class="reveal grid grid-cols-2 gap-6 rounded-3xl border border-black/5 bg-white p-8
-                shadow-[0_30px_70px_-30px_rgba(0,0,0,.30)] sm:p-10 lg:grid-cols-4 lg:gap-8">
+    <div class="reveal relative grid grid-cols-2 gap-6 rounded-none border-x-0 border-t border-black/5 bg-black p-6
+                shadow-[0_30px_70px_-30px_rgba(0,0,0,.30)]
+                sm:rounded-3xl sm:border sm:bg-white sm:p-10
+                lg:grid-cols-4 lg:gap-8">
+
+      <!-- Top glowing line (mobile only) -->
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ab9239] to-transparent z-30 sm:hidden"></div>
 
       <!-- STAT 1 -->
       <div class="text-center lg:text-left">
         <div class="font-poppins text-3xl font-bold text-accent sm:text-4xl lg:text-5xl">
           <span data-counter="2020" data-suffix="">0</span>
         </div>
-        <p class="mt-2 text-[11px] font-medium uppercase tracking-wider text-neutral-500 sm:text-xs">
+        <p class="mt-2 text-[11px] font-medium uppercase tracking-wider text-white sm:text-neutral-500 sm:text-xs">
           Año de fundación
         </p>
       </div>
-      
-      
-      
 
       <!-- STAT 2 -->
       <div class="text-center lg:text-left">
         <div class="font-poppins text-3xl font-bold text-accent sm:text-4xl lg:text-5xl">
           <span data-counter="1200" data-prefix="+">0</span>
         </div>
-        <p class="mt-2 text-[11px] font-medium uppercase tracking-wider text-neutral-500 sm:text-xs">
+        <p class="mt-2 text-[11px] font-medium uppercase tracking-wider text-white sm:text-neutral-500 sm:text-xs">
           Tarjetas entregadas
         </p>
       </div>
-      
-      
-      
-      
 
       <!-- STAT 3 -->
       <div class="text-center lg:text-left">
         <div class="font-poppins text-3xl font-bold text-accent sm:text-4xl lg:text-5xl">
           <span data-prefix="+" data-counter="587">0</span>
         </div>
-        <p class="mt-2 text-[11px] font-medium uppercase tracking-wider text-neutral-500 sm:text-xs">
+        <p class="mt-2 text-[11px] font-medium uppercase tracking-wider text-white sm:text-neutral-500 sm:text-xs">
           Usuarios activos
         </p>
       </div>
-      
-      
 
       <!-- STAT 4 -->
       <div class="text-center lg:text-left">
         <div class="font-poppins text-3xl font-bold text-accent sm:text-4xl lg:text-5xl">
           <span data-counter="5" data-suffix="/5">0</span>
         </div>
-        <p class="mt-2 text-[11px] font-medium uppercase tracking-wider text-neutral-500 sm:text-xs">
+        <p class="mt-2 text-[11px] font-medium uppercase tracking-wider text-white sm:text-neutral-500 sm:text-xs">
           Calificación en Google
         </p>
       </div>
@@ -2154,8 +2149,6 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
     </div>
   </div>
 </section>
-
-
 
 
 
