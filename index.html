@@ -214,7 +214,11 @@ h1,h2,h3,h4,h5,h6{ font-family: 'Poppins', sans-serif; }
 
 [id]{ scroll-margin-top: 110px; }
 
-::selection{ background: rgba(150,126,45,.25); }
+
+    
+::selection{ 
+  background: rgba(150,126,45,.25); 
+}
 
 
 
@@ -226,6 +230,106 @@ h1,h2,h3,h4,h5,h6{ font-family: 'Poppins', sans-serif; }
 
  
   
+
+/* Hide the default cursor across the site */
+html, body, a, button, input, select, textarea {
+  cursor: none !important;
+}
+
+
+/* =========================================================
+  Custom Select box
+   ========================================================= */
+
+::selection {
+  background-color: #F372A8;
+  color: #000000;
+}
+
+::-moz-selection {
+  background-color: #967e2d;
+  color: #000000;
+}
+
+#bebell-selection-box {
+  position: fixed;
+  z-index: 999998; /* Just below the cursor */
+  pointer-events: none;
+  display: none;
+  background-color: rgba(150,126,45,.25); /* Translucent gold fill */
+  border: 1.5px solid #967e2d;               /* Solid gold border */
+  border-radius: 2px;
+}
+
+/* Prevents accidental blue/text highlighting while drawing a box */
+body.is-dragging-box {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Select box */
+
+
+
+/* =========================================================
+   1. CURSOR DESIGN
+   ========================================================= */
+#bebell-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  pointer-events: none; /* Ensures clicks pass through to elements underneath */
+  display: flex;
+  align-items: flex-start;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+
+#bebell-cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor-arrow {
+  display: block;
+  /* Offsets the SVG so the exact arrow tip (3, 3) aligns with the mouse hotspot */
+  transform: translate(-3px, -3px);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  transition: transform 0.12s ease;
+}
+
+.cursor-label {
+  margin-top: 18px;
+  margin-left: -4px;
+  padding: 5px 14px;
+  background-color: #967e2d; /* Reference gold */
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Optional subtle click feedback */
+#bebell-cursor.is-clicking .cursor-arrow {
+  transform: translate(-3px, -3px) scale(0.9);
+}
+
+/* Restore normal behavior on mobile/touch screens */
+@media (hover: none), (pointer: coarse) {
+  html, body, a, button, input, select, textarea {
+    cursor: auto !important;
+  }
+  #bebell-cursor {
+    display: none !important;
+  }
+}
+
   
  
 
@@ -1655,6 +1759,32 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 <body class="bg-bodybg font-inter text-neutral-800 font-sans antialiased selection:bg-brand-gold selection:text-black overflow-x-hidden">
 
 
+
+
+
+<!-- =========================================================
+     CURSOR ========================================================= -->
+<div id="bebell-cursor" aria-hidden="true">
+  <!-- Outlined curved arrow matching the reference -->
+  <svg class="cursor-arrow" width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M3 3L26 9.5Q15 13.5 14.5 25Z"
+      fill="#111111"
+      stroke="#FFFFFF"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <!-- Gold pill label -->
+  <span class="cursor-label">NFC</span>
+</div>
+
+
+<div id="bebell-selection-box" aria-hidden="true"></div>
+
+
 <!-- =========================================================
      NAVBAR
      ========================================================= -->
@@ -1900,7 +2030,7 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
   <!-- 2-Column Hero Section -->
   <section class="hero-bg relative min-h-screen flex items-center overflow-hidden">
   
-    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-16">
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-16">
     
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
@@ -1909,32 +2039,36 @@ box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 25
 
           <!-- Social Proof Section (Avatars + Stars + Google Reviews) -->
           <div class="reveal-item delay-100 flex flex-wrap items-center gap-3.5">
+          
+          
+          
+          
             <!-- Overlapping Circle Profile Avatars -->
             <div class="flex -space-x-2.5">
               <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                src="https://ik.imagekit.io/bebell/NFC%20Technology/clientes/hanna-cohen.png?updatedAt=1795898761835"
                 alt="Cliente satisfecho"
                 class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
               />
               <img
-                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                src="https://ik.imagekit.io/bebell/NFC%20Technology/clientes/esteffany-massiel.png?updatedAt=1795898761697"
                 alt="Cliente satisfecha"
                 class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
               />
               <img
-                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                src="https://ik.imagekit.io/bebell/NFC%20Technology/clientes/faradir.png?updatedAt=1795898761985"
                 alt="Cliente satisfecho"
                 class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
               />
               
               <img
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80"
+                src="https://ik.imagekit.io/bebell/NFC%20Technology/clientes/eva-luna.png?updatedAt=1795898761829"
                 alt="Cliente satisfecha"
                 class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
               />
               
                <img
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80"
+                src="https://ik.imagekit.io/bebell/NFC%20Technology/clientes/yamil-abraham.png?updatedAt=1795898761462"
                 alt="Cliente satisfecha"
                 class="w-10 h-10 rounded-full object-cover border-2 border-brand-dark ring-1 ring-brand-gold/60 transition-transform duration-300 hover:-translate-y-1 hover:z-10"
               />
@@ -3661,5 +3795,143 @@ document.getElementById('year').textContent = new Date().getFullYear();
       });
     });
   </script>
+  
+  
+
+
+
+
+
+
+
+
+
+
+  
+  
+<script>
+(() => {
+  const cursor = document.getElementById("bebell-cursor");
+  if (!cursor) return;
+
+  // Move cursor smoothly with GPU-accelerated transforms
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    if (!cursor.classList.contains("is-visible")) {
+      cursor.classList.add("is-visible");
+    }
+  });
+
+  // Hide when the pointer leaves the browser window
+  document.addEventListener("mouseleave", () => {
+    cursor.classList.remove("is-visible");
+  });
+
+  document.addEventListener("mouseenter", () => {
+    cursor.classList.add("is-visible");
+  });
+
+  // Click feedback
+  document.addEventListener("mousedown", () => {
+    cursor.classList.add("is-clicking");
+  });
+
+  document.addEventListener("mouseup", () => {
+    cursor.classList.remove("is-clicking");
+  });
+})();
+
+</script>
+
+
+
+
+
+<script>
+(() => {
+  // 1. Custom "Bebell" Cursor
+  const cursor = document.getElementById("bebell-cursor");
+  if (cursor) {
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      if (!cursor.classList.contains("is-visible")) {
+        cursor.classList.add("is-visible");
+      }
+    });
+
+    document.addEventListener("mouseleave", () => {
+      cursor.classList.remove("is-visible");
+    });
+
+    document.addEventListener("mouseenter", () => {
+      cursor.classList.add("is-visible");
+    });
+
+    document.addEventListener("mousedown", () => {
+      cursor.classList.add("is-clicking");
+    });
+
+    document.addEventListener("mouseup", () => {
+      cursor.classList.remove("is-clicking");
+    });
+  }
+
+  // 2. Pink Drag Selection Box (ignores text so you can highlight normally)
+  const box = document.getElementById("bebell-selection-box");
+  if (box) {
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    const textSelector = "p, h1, h2, h3, h4, h5, h6, span, a, li, blockquote, pre, code, label, td, th, input, textarea, select";
+
+    document.addEventListener("mousedown", (e) => {
+      if (e.button !== 0 || e.target.closest(textSelector)) return;
+
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+
+      box.style.left = `${startX}px`;
+      box.style.top = `${startY}px`;
+      box.style.width = "0px";
+      box.style.height = "0px";
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+
+      const currentX = e.clientX;
+      const currentY = e.clientY;
+      const width = Math.abs(currentX - startX);
+      const height = Math.abs(currentY - startY);
+
+      if (width > 4 || height > 4) {
+        document.body.classList.add("is-dragging-box");
+        box.style.display = "block";
+        box.style.left = `${Math.min(startX, currentX)}px`;
+        box.style.top = `${Math.min(startY, currentY)}px`;
+        box.style.width = `${width}px`;
+        box.style.height = `${height}px`;
+      }
+    });
+
+    const stopDragging = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      box.style.display = "none";
+      document.body.classList.remove("is-dragging-box");
+    };
+
+    document.addEventListener("mouseup", stopDragging);
+    window.addEventListener("blur", stopDragging);
+  }
+})();
+
+
+</script>
+
+  
+  
 </body>
 </html>
